@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bài 2 - jQuery LMS Course Parser</title>
+
+    <!-- Bootstrap 3.3.7 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+        integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+            padding: 25px 0 50px;
+        }
+        .lms-course-box,
+        .result-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        ul.topics {
+            list-style: none;
+            padding-left: 0;
+        }
+        li.section.main {
+            border: 1px solid #e5e5e5;
+            border-radius: 5px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+        li.section.main .sectionname {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a5276;
+        }
+        ul.section {
+            list-style: none;
+            padding-left: 10px;
+            margin-bottom: 0;
+        }
+        ul.section li.activity {
+            padding: 6px 0;
+            border-top: 1px dashed #e6e6e6;
+        }
+        ul.section li.activity:first-child {
+            border-top: none;
+        }
+        .assign-deadline {
+            margin-left: 8px;
+            font-size: 12px;
+            color: #c0392b;
+        }
+        .accesshide {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="page-header" style="margin-top: 0;">
+            <h2>Bài 2: jQuery — Trích xuất thông tin bài tập &amp; chủ đề trên LMS</h2>
+            <p class="text-muted">Mở <strong>DevTools Console (F12)</strong> để xem thêm kết quả in ra bằng <code>console.log()</code>.</p>
+        </div>
+
+        <!-- KẾT QUẢ THỰC THI JQUERY -->
+        <div class="result-box">
+            <h3 class="text-primary" style="margin-top: 0;">Kết quả thực thi jQuery</h3>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <strong>Yêu cầu 1: Bài nộp thứ 5 trên trang LMS của môn học</strong>
+                </div>
+                <div class="panel-body" id="ketqua-bai-nop-thu-5">
+                    Đang tải...
+                </div>
+            </div>
+
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <strong>Yêu cầu 2: Tất cả các chủ đề, trạng thái bài tập và ngày deadline</strong>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped" style="margin-bottom: 0;">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">STT</th>
+                                <th>Chủ đề môn học</th>
+                                <th style="width: 150px;">Trạng thái</th>
+                                <th>Tên bài tập</th>
+                                <th style="width: 210px;">Ngày Deadline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ketqua-chu-de"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel panel-default" style="margin-bottom: 0;">
+                <div class="panel-heading">
+                    <strong>Danh sách tất cả bài tập (<code>.modtype_assign .instancename</code>)</strong>
+                </div>
+                <div class="panel-body">
+                    <ol id="ketqua-tat-ca-bai-tap" style="margin-bottom: 0;"></ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÔ PHỎNG CẤU TRÚC DOM TRANG LMS (MOODLE) -->
+        <div class="lms-course-box">
+            <h3 style="margin-top: 0;">Mô phỏng cấu trúc trang LMS: Phát triển ứng dụng Web</h3>
+
+            <ul class="topics">
+                <!-- Chủ đề 1: Không có bài tập -->
+                <li id="section-0" class="section main clearfix">
+                    <h3 class="sectionname">Tài liệu tham khảo</h3>
+                    <ul class="section img-text">
+                        <li class="activity resource modtype_resource">
+                            <span class="glyphicon glyphicon-file text-info"></span>
+                            <span class="instancename">Đề cương chi tiết môn học <span class="accesshide">File</span></span>
+                        </li>
+                        <li class="activity url modtype_url">
+                            <span class="glyphicon glyphicon-link text-info"></span>
+                            <span class="instancename">Bootstrap 3.4 Documentation <span class="accesshide">URL</span></span>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Chủ đề 2: Có 1 bài tập (Bài nộp thứ 1) -->
+                <li id="section-1" class="section main clearfix">
+                    <h3 class="sectionname">Chủ đề 1: HTML5 &amp; CSS3 Cơ bản</h3>
+                    <ul class="section img-text">
+                        <li class="activity resource modtype_resource">
+                            <span class="glyphicon glyphicon-file text-info"></span>
+                            <span class="instancename">Slide bài giảng HTML5 &amp; CSS3 <span class="accesshide">File</span></span>
+                        </li>
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 1: Thiết kế trang giới thiệu cá nhân <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 20/09/2026 - 23:59</span>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Chủ đề 3: Có 2 bài tập (Bài nộp thứ 2 & thứ 3) -->
+                <li id="section-2" class="section main clearfix">
+                    <h3 class="sectionname">Chủ đề 2: Thiết kế Responsive với Bootstrap</h3>
+                    <ul class="section img-text">
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 2: Xây dựng Navbar và Carousel <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 27/09/2026 - 23:59</span>
+                        </li>
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 3: Trang thương mại điện tử E-Commerce <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 04/10/2026 - 23:59</span>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Chủ đề 4: Không có bài tập -->
+                <li id="section-3" class="section main clearfix">
+                    <h3 class="sectionname">Chủ đề 3: Ôn tập giữa kỳ</h3>
+                    <ul class="section img-text">
+                        <li class="activity resource modtype_resource">
+                            <span class="glyphicon glyphicon-file text-info"></span>
+                            <span class="instancename">Bộ câu hỏi trắc nghiệm ôn tập <span class="accesshide">File</span></span>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Chủ đề 5: Có 2 bài tập (Bài nộp thứ 4 & thứ 5) -->
+                <li id="section-4" class="section main clearfix">
+                    <h3 class="sectionname">Chủ đề 4: Lập trình JavaScript &amp; jQuery</h3>
+                    <ul class="section img-text">
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 4: Thao tác DOM với JavaScript <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 18/10/2026 - 23:59</span>
+                        </li>
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 5: Trích xuất dữ liệu LMS bằng jQuery <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 25/10/2026 - 23:59</span>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Chủ đề 6: Có 1 bài tập (Bài nộp thứ 6) -->
+                <li id="section-5" class="section main clearfix">
+                    <h3 class="sectionname">Chủ đề 5: Đồ án cuối kỳ</h3>
+                    <ul class="section img-text">
+                        <li class="activity assign modtype_assign">
+                            <span class="glyphicon glyphicon-upload text-success"></span>
+                            <span class="instancename">Bài tập 6: Nộp báo cáo &amp; mã nguồn đồ án cuối kỳ <span class="accesshide">Assignment</span></span>
+                            <span class="assign-deadline">Hạn nộp: 15/11/2026 - 23:59</span>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- jQuery 1.12.4 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- File jQuery xử lý Bài 2 -->
+    <script src="bai2-lms-jquery.js"></script>
+</body>
+
+</html>

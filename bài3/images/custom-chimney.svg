@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 240" width="70" height="240" preserveAspectRatio="none">
+  <defs>
+    <!-- Brick pattern for chimney -->
+    <pattern id="bricks" width="35" height="24" patternUnits="userSpaceOnUse">
+      <rect width="35" height="24" fill="#b7410e"/>
+      <!-- Row 1 bricks -->
+      <rect x="1" y="1" width="15.5" height="10" rx="1" fill="#c84b31"/>
+      <rect x="18.5" y="1" width="15.5" height="10" rx="1" fill="#d35400"/>
+      <!-- Row 2 staggered bricks -->
+      <rect x="-7" y="13" width="15.5" height="10" rx="1" fill="#d35400"/>
+      <rect x="10.5" y="13" width="15.5" height="10" rx="1" fill="#c0392b"/>
+      <rect x="28" y="13" width="15.5" height="10" rx="1" fill="#d35400"/>
+      <!-- Mortar highlights -->
+      <line x1="0" y1="12" x2="35" y2="12" stroke="#f5e6d3" stroke-width="1.5" opacity="0.6"/>
+      <line x1="0" y1="24" x2="35" y2="24" stroke="#f5e6d3" stroke-width="1.5" opacity="0.6"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.22"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="75%" stop-color="#000000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+  <!-- Chimney body -->
+  <rect x="4" y="0" width="62" height="240" fill="url(#bricks)" stroke="#5d2207" stroke-width="3"/>
+  <rect x="4" y="0" width="62" height="240" fill="url(#shade)"/>
+</svg>

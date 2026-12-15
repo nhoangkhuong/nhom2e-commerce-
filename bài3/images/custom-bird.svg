@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" width="80" height="60">
+  <!-- Tail feathers -->
+  <path d="M14 28 L2 20 L6 30 L1 38 L15 35 Z" fill="#1565c0" stroke="#0d47a1" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="42" cy="32" rx="26" ry="20" fill="#29b6f6" stroke="#0d47a1" stroke-width="2.5"/>
+  <!-- Belly -->
+  <ellipse cx="45" cy="40" rx="18" ry="10" fill="#e1f5fe"/>
+  <!-- Little red scarf (personal touch) -->
+  <path d="M24 38 Q42 46 58 38 L56 44 Q42 51 25 43 Z" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/>
+  <path d="M26 42 L16 50 L22 52 L31 44 Z" fill="#e53935" stroke="#b71c1c" stroke-width="1.5"/>
+  <!-- Wing -->
+  <path d="M24 27 Q36 18 46 31 Q35 39 24 34 Z" fill="#0288d1" stroke="#0d47a1" stroke-width="2"/>
+  <!-- Crown/crest -->
+  <path d="M36 13 Q40 4 46 11 Q50 5 52 13" fill="#ffca28" stroke="#f57f17" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Eye -->
+  <circle cx="54" cy="24" r="7.5" fill="#ffffff" stroke="#0d47a1" stroke-width="2"/>
+  <circle cx="56.5" cy="24" r="3.5" fill="#1a1a1a"/>
+  <circle cx="57.8" cy="22.5" r="1.2" fill="#ffffff"/>
+  <!-- Beak -->
+  <path d="M65 28 L78 32 L65 36 Z" fill="#ffb300" stroke="#e65100" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="66" y1="32.5" x2="75" y2="32.5" stroke="#e65100" stroke-width="1.5"/>
+</svg>

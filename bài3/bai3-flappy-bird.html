@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bài 3 - Flappy Bird Nâng Cao (Smooth, Level, Shield &amp; Audio)</title>
+    <link rel="stylesheet" href="bai3-flappy-bird.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="header-bar">
+            <h1 class="game-title">Flappy Bird — Phiên Bản Nâng Cao</h1>
+            <div class="toolbar">
+                <button id="pause_btn" type="button" class="tool-btn" disabled title="Tạm dừng (Phím P)">⏸ Tạm dừng</button>
+                <button id="sound_btn" type="button" class="tool-btn" title="Bật/Tắt âm thanh">🔊 Âm thanh</button>
+            </div>
+        </div>
+
+        <div id="container" class="theme-lv1">
+            <!-- Mây trôi nền -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Hiển thị Level ở góc trên bên trái -->
+            <div id="level_display">
+                Level: <span id="level">1</span>
+                <small id="interval_info">(40ms)</small>
+            </div>
+
+            <!-- Hiển thị trạng thái Khiên bảo vệ nếu đang có -->
+            <div id="shield_badge" class="hidden">🛡️ Khiên: Sẵn sàng</div>
+
+            <!-- Hiển thị Điểm & Kỷ lục ở góc trên bên phải -->
+            <div id="score_display">
+                Điểm: <span id="score">0</span> / 50
+                <small>Best: <span id="best_score">0</span></small>
+            </div>
+
+            <!-- Thông báo nổi khi lên Level -->
+            <div id="level_toast" class="hidden">LEVEL UP!</div>
+
+            <!-- Chim (hình ảnh cá nhân hóa) -->
+            <div id="bird"></div>
+
+            <!-- Vật phẩm Khiên bảo vệ -->
+            <div id="shield_item" class="hidden" title="Khiên bảo vệ">🛡️</div>
+
+            <!-- Ống khói trên và dưới (hình ảnh cá nhân hóa) -->
+            <div id="pole_1" class="pole pole-top"></div>
+            <div id="pole_2" class="pole pole-bottom"></div>
+
+            <!-- Nền mặt đất chuyển động -->
+            <div id="ground"></div>
+
+            <!-- Nút bắt đầu -->
+            <button id="play_btn" type="button">Bắt đầu chơi</button>
+
+            <!-- Màn hình tạm dừng -->
+            <div id="pause_overlay" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2>Tạm dừng</h2>
+                    <p>Nhấn nút bên dưới hoặc phím <kbd>P</kbd> để tiếp tục.</p>
+                    <button id="resume_btn" type="button" class="primary-btn">Tiếp tục</button>
+                </div>
+            </div>
+
+            <!-- Màn hình kết thúc / Chiến thắng -->
+            <div id="overlay" class="overlay hidden">
+                <div class="overlay-card">
+                    <h2 id="overlay_title">Game Over!</h2>
+                    <p id="overlay_message">Bạn đạt được 0 điểm ở Level 1.</p>
+                    <p class="best-line">Kỷ lục cao nhất: <strong id="overlay_best">0</strong> điểm</p>
+                    <button id="restart_btn" type="button" class="primary-btn">Chơi lại</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hướng dẫn điều khiển và thông tin Level -->
+        <div class="instructions">
+            <p>
+                <strong>Điều khiển:</strong> Nhấn nhịp phím <kbd>↓</kbd> (<strong>Arrow Down</strong>) để vỗ cánh bay mượt mà |
+                Phím <kbd>P</kbd> để tạm dừng | Ăn <span class="shield-hint">🛡️</span> để đỡ 1 lần va chạm!
+            </p>
+            <div class="level-table">
+                <span><strong>Level 1</strong> (0–4đ): 40ms</span>
+                <span><strong>Level 2</strong> (5–19đ): 30ms</span>
+                <span><strong>Level 3</strong> (20–39đ): 25ms</span>
+                <span><strong>Level 4</strong> (40–49đ): 20ms</span>
+                <span class="win-badge"><strong>50 điểm:</strong> Chiến thắng!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery 1.12.4 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Game Logic -->
+    <script src="bai3-flappy-bird.js"></script>
+</body>
+
+</html>

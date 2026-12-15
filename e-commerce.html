@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>Nông Sản Lâm Đồng - Rau Củ Quả Tươi Đà Lạt</title>
+
+    <!-- Bootstrap 3.3.7 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+        integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css"
+        integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <style>
+        .navbar-brand {
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #2e7d32 !important;
+        }
+        .navbar-brand img {
+            height: 34px;
+            width: 34px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .carousel {
+            margin-bottom: 25px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .carousel-inner > .item > img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 6px;
+            padding: 12px 20px;
+        }
+        .thumbnail {
+            position: relative;
+        }
+        .product-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .thumbnail .add-to-cart {
+            position: absolute;
+            top: 46px;
+            right: 12px;
+            font-size: 20px;
+            z-index: 2;
+        }
+        .thumbnail .add-to-cart a {
+            color: #2e7d32;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            padding: 2px;
+        }
+        /* Nhãn giảm giá góc trên bên trái */
+        .badge-discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #ff424e;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 8px 12px;
+            line-height: 1;
+            text-align: center;
+            min-width: 44px;
+            border-radius: 3px 3px 0 0;
+            clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+            z-index: 2;
+        }
+        /* Nhãn New / Best Seller góc trên bên phải */
+        .badge-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff0000;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            line-height: 1;
+            text-align: center;
+            z-index: 2;
+        }
+        .badge-tag.best-seller {
+            background-color: #e65100;
+        }
+        .product-img-wrap {
+            position: relative;
+        }
+        .product-img-wrap img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .price-now {
+            color: #d32f2f;
+            font-weight: 700;
+        }
+        .price-old {
+            color: #999;
+            font-size: 12px;
+            text-decoration: line-through;
+            margin-left: 4px;
+        }
+        .thumbnail .ratings {
+            padding-top: 8px;
+            color: #f39c12;
+        }
+        .product-detail {
+            padding: 15px;
+        }
+        .thumbnails {
+            margin-top: 10px;
+        }
+        .thumbnails img {
+            width: 100%;
+            height: 65px;
+            object-fit: cover;
+        }
+        .product-form label {
+            display: inline-block;
+            min-width: 85px;
+        }
+        .order-item {
+            padding: 12px;
+        }
+        .order-item img {
+            width: 100%;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .order-item .row > div {
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+        .section-divider {
+            margin: 40px 0;
+            border-top: 2px solid #eee;
+        }
+        /* Trạng thái kho (Bootstrap 3 Progress) */
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .stock-progress {
+            position: relative;
+            flex: 1;
+            height: 18px;
+            margin-bottom: 0;
+            border-radius: 10px;
+            background-color: #fddbc7;
+            box-shadow: none;
+            overflow: hidden;
+        }
+        .stock-progress .progress-bar {
+            background-color: #f36f21;
+            background-image: none;
+            box-shadow: none;
+        }
+        .stock-progress .stock-label {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 18px;
+            color: #fff;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+        }
+        .stock-countdown {
+            font-size: 11px;
+            color: #777;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                    data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#home">
+                    <img src="images/logo.jpg" alt="Nông Sản Lâm Đồng" class="homepage-header-logo">
+                    <span>Nông Sản Lâm Đồng</span>
+                </a>
+                <!-- Show search textbox in Mobile size -->
+                <form class="visible-xs-inline-block" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Tìm rau củ quả...">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="#home">Trang chủ <span class="sr-only">(current)</span></a></li>
+                    <li><a href="#product-detail">Chi tiết sản phẩm</a></li>
+                    <li><a href="#orders-status">Trạng thái đơn hàng</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                            aria-expanded="false">Danh mục <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#home">Trái cây Đà Lạt</a></li>
+                            <li><a href="#home">Rau ăn lá hữu cơ</a></li>
+                            <li><a href="#home">Củ quả tươi sạch</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="#home">Đặc sản Atiso &amp; Thảo mộc</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="#home">Combo nông sản gia đình</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- Hide search textbox in Mobile size -->
+                <form class="navbar-form navbar-left hidden-xs">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Tìm dâu tây, bơ 034, atiso...">
+                    </div>
+                    <button type="submit" class="btn btn-success">Tìm kiếm</button>
+                </form>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="#orders-status">
+                            <span class="badge pull-right">4</span>
+                            <i class="glyphicon glyphicon-shopping-cart"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#orders-status">
+                            <i class="glyphicon glyphicon-user"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-toggle="modal" data-target="#myModal">Đăng nhập</a>
+                    </li>
+                </ul>
+            </div><!-- /.navbar-collapse -->
+        </div><!-- /.container-fluid -->
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" id="content">
+
+        <!-- ==================== 2.1 TRANG CHỦ: SLIDER, DANH MỤC & SẢN PHẨM ==================== -->
+        <section id="home">
+            <!-- 2.1.3 Slider (Carousel) -->
+            <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
+                    <li data-target="#carousel-example-generic" data-slide-to="1"></li>
+                    <li data-target="#carousel-example-generic" data-slide-to="2"></li>
+                </ol>
+
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner" role="listbox">
+                    <div class="item active">
+                        <img src="images/banner-1.jpg" alt="Nông sản cao nguyên Lâm Đồng">
+                        <div class="carousel-caption">
+                            <h3>Nông Sản Tươi Sạch Cao Nguyên Lâm Đồng</h3>
+                            <p>Thu hoạch trực tiếp tại vườn Đà Lạt — giao nhanh trong ngày, đạt chuẩn VietGAP.</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="images/banner-2.jpg" alt="Dâu tây Đà Lạt và Bơ sáp 034">
+                        <div class="carousel-caption">
+                            <h3>Mùa Vụ Dâu Tây &amp; Bơ Sáp 034 Bảo Lộc</h3>
+                            <p>Ưu đãi giảm đến 30% cho đặc sản trái cây chín cây Lâm Đồng.</p>
+                        </div>
+                    </div>
+                    <div class="item">
+                        <img src="images/banner-3.jpg" alt="Rau củ quả hữu cơ Đà Lạt">
+                        <div class="carousel-caption">
+                            <h3>Rau Củ Quả Hữu Cơ Chuẩn Nhà Kính</h3>
+                            <p>Bông cải xanh, cà chua bi, ớt chuông 3 màu tươi giòn mỗi sáng.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <a class="left carousel-control" href="#carousel-example-generic" role="button" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="right carousel-control" href="#carousel-example-generic" role="button" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+
+            <!-- 2.1.4 Danh mục & Sản phẩm -->
+            <div class="row">
+                <!-- Categories -->
+                <div class="col-sm-4 col-md-3">
+                    <h3>Danh mục nông sản</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <span class="badge">14</span>
+                            Trái cây Đà Lạt
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">12</span>
+                            Rau ăn lá hữu cơ
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">9</span>
+                            Củ quả tươi sạch
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">8</span>
+                            Atiso &amp; Thảo mộc
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">5</span>
+                            Nông sản sấy dẻo
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Show Products -->
+                <div class="col-sm-8 col-md-9">
+                    <div class="row">
+                        <!-- Product 1: Dâu tây Đà Lạt -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-19%</span>
+                                <span class="badge-tag">New</span>
+                                <img class="product-card-img" src="images/dau-tay-dalat.jpg" alt="Dâu tây Nhật Đà Lạt">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Dâu Tây Nhật Đà Lạt (500g)</a></h4>
+                                    <p>
+                                        <span class="price-now">200.000 đ</span>
+                                        <span class="price-old">248.000 đ</span>
+                                    </p>
+                                    <p>Dâu tây trồng thủy canh tại Đà Lạt, trái mọng đỏ, ngọt thanh và thơm dịu.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="15"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 15%;">
+                                                <span class="sr-only">15% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">Đã bán 4</span>
+                                        </div>
+                                        <span class="stock-countdown">0 ngày 02:36:10</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">15 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2: Bơ sáp 034 Lâm Đồng -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-25%</span>
+                                <span class="badge-tag best-seller">Best Seller</span>
+                                <img class="product-card-img" src="images/bo-sap-034.jpg" alt="Bơ sáp 034 Lâm Đồng">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Bơ Sáp 034 Bảo Lộc (1kg)</a></h4>
+                                    <p>
+                                        <span class="price-now">59.000 đ</span>
+                                        <span class="price-old">79.000 đ</span>
+                                    </p>
+                                    <p>Bơ 034 đầu dòng Lâm Đồng, cơm vàng ươm, dẻo béo tự nhiên, hạt nhỏ.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="88"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 88%;">
+                                                <span class="sr-only">88% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">
+                                                <span class="glyphicon glyphicon-fire"></span> Sắp bán hết
+                                            </span>
+                                        </div>
+                                        <span class="stock-countdown">0 ngày 02:36:10</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">28 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3: Bông Atiso Đà Lạt -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-15%</span>
+                                <span class="badge-tag">New</span>
+                                <img class="product-card-img" src="images/atiso-dalat.jpg" alt="Bông Atiso tươi Đà Lạt">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Bông Atiso Tươi Đà Lạt (1kg)</a></h4>
+                                    <p>
+                                        <span class="price-now">119.000 đ</span>
+                                        <span class="price-old">140.000 đ</span>
+                                    </p>
+                                    <p>Bông Atiso tươi cắt vườn sáng sớm, thích hợp hầm canh hoặc nấu trà mát gan.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="45"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 45%;">
+                                                <span class="sr-only">45% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">Đã bán 18</span>
+                                        </div>
+                                        <span class="stock-countdown">0 ngày 05:12:40</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">31 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star-empty"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4: Ớt chuông 3 màu Đà Lạt -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-30%</span>
+                                <span class="badge-tag best-seller">Best Seller</span>
+                                <img class="product-card-img" src="images/ot-chuong-dalat.jpg" alt="Ớt chuông Đà Lạt 3 màu">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Ớt Chuông Đà Lạt 3 Màu (500g)</a></h4>
+                                    <p>
+                                        <span class="price-now">42.000 đ</span>
+                                        <span class="price-old">60.000 đ</span>
+                                    </p>
+                                    <p>Ớt chuông đỏ, vàng, xanh trồng nhà kính sạch, giòn ngọt giàu vitamin C.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="92"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 92%;">
+                                                <span class="sr-only">92% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">
+                                                <span class="glyphicon glyphicon-fire"></span> Sắp bán hết
+                                            </span>
+                                        </div>
+                                        <span class="stock-countdown">0 ngày 01:15:05</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">19 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star-empty"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5: Cà chua bi hữu cơ -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-10%</span>
+                                <span class="badge-tag">New</span>
+                                <img class="product-card-img" src="images/ca-chua-bi.jpg" alt="Cà chua bi hữu cơ Đà Lạt">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Cà Chua Bi Hữu Cơ (500g)</a></h4>
+                                    <p>
+                                        <span class="price-now">36.000 đ</span>
+                                        <span class="price-old">40.000 đ</span>
+                                    </p>
+                                    <p>Cà chua bi đỏ và vàng chín cây, vỏ mỏng, vị chua ngọt hài hòa rất hợp ăn salad.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="30"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 30%;">
+                                                <span class="sr-only">30% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">Đã bán 9</span>
+                                        </div>
+                                        <span class="stock-countdown">1 ngày 04:20:00</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">18 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star-empty"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6: Bông cải xanh Đà Lạt -->
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <span class="badge-discount">-40%</span>
+                                <span class="badge-tag best-seller">Best Seller</span>
+                                <img class="product-card-img" src="images/bong-cai-xanh.jpg" alt="Bông cải xanh Đà Lạt">
+                                <div class="add-to-cart">
+                                    <a href="#orders-status" class="glyphicon glyphicon-plus-sign" data-toggle="tooltip"
+                                        data-placement="top" title="Thêm vào giỏ"></a>
+                                </div>
+                                <div class="caption">
+                                    <h4><a href="#product-detail">Bông Cải Xanh Đà Lạt (500g)</a></h4>
+                                    <p>
+                                        <span class="price-now">24.000 đ</span>
+                                        <span class="price-old">40.000 đ</span>
+                                    </p>
+                                    <p>Súp lơ xanh hữu cơ Đơn Dương - Lâm Đồng, bông chắc xanh đậm, ngọt giòn.</p>
+                                    <div class="stock-status">
+                                        <div class="progress stock-progress">
+                                            <div class="progress-bar" role="progressbar" aria-valuenow="100"
+                                                aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
+                                                <span class="sr-only">100% đã bán</span>
+                                            </div>
+                                            <span class="stock-label">Đã bán hết</span>
+                                        </div>
+                                        <span class="stock-countdown">0 ngày 00:00:00</span>
+                                    </div>
+                                    <div class="ratings">
+                                        <p class="pull-right">
+                                            <a href="#comments">24 đánh giá</a>
+                                        </p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 2.2 CHI TIẾT SẢN PHẨM ==================== -->
+        <section id="product-detail">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-sm-4 col-md-3">
+                    <h3>Danh mục nông sản</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item active">
+                            <span class="badge">14</span>
+                            Trái cây Đà Lạt
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">12</span>
+                            Rau ăn lá hữu cơ
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">9</span>
+                            Củ quả tươi sạch
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">8</span>
+                            Atiso &amp; Thảo mộc
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">5</span>
+                            Nông sản sấy dẻo
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 2.2.1 - 2.2.7 Product Detail Content -->
+                <div class="col-sm-8 col-md-9">
+                    <div class="thumbnail product-detail">
+                        <div class="row">
+                            <!-- 2.2.2 Big and small picture -->
+                            <div class="col-sm-6">
+                                <div class="product-img-wrap">
+                                    <span class="badge-discount">-19%</span>
+                                    <span class="badge-tag">New</span>
+                                    <img id="main-product-img" class="img-responsive"
+                                        src="images/dau-tay-dalat.jpg" alt="Dâu Tây Nhật Đà Lạt" />
+                                </div>
+                                <div class="thumbnails row">
+                                    <div class="col-xs-3">
+                                        <a href="#" class="thumb-link">
+                                            <img src="images/dau-tay-dalat.jpg" alt="Dâu tây Đà Lạt"
+                                                class="img-thumbnail img-responsive" />
+                                        </a>
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <a href="#" class="thumb-link">
+                                            <img src="images/bo-sap-034.jpg" alt="Bơ sáp 034"
+                                                class="img-thumbnail img-responsive" />
+                                        </a>
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <a href="#" class="thumb-link">
+                                            <img src="images/atiso-dalat.jpg" alt="Bông Atiso Đà Lạt"
+                                                class="img-thumbnail img-responsive" />
+                                        </a>
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <a href="#" class="thumb-link">
+                                            <img src="images/ca-chua-bi.jpg" alt="Cà chua bi Đà Lạt"
+                                                class="img-thumbnail img-responsive" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2.2.3 Description & 2.2.4 Form -->
+                            <div class="col-sm-6">
+                                <h4 class="pull-right price-now">200.000 đ</h4>
+                                <h4><a href="#product-detail">Dâu Tây Nhật Đà Lạt Loại 1</a></h4>
+                                <p>Dâu tây giống Nhật trồng giá thể sạch trong nhà kính tại phường 8, TP. Đà Lạt. Trái
+                                    chín đỏ mọng, vị ngọt đậm xen chút chua thanh nhẹ, giàu vitamin C và chất chống oxy hóa.</p>
+
+                                <div class="stock-status" style="margin-bottom: 14px;">
+                                    <div class="progress stock-progress">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="88"
+                                            aria-valuemin="0" aria-valuemax="100" style="width: 88%;">
+                                            <span class="sr-only">88% đã bán</span>
+                                        </div>
+                                        <span class="stock-label">
+                                            <span class="glyphicon glyphicon-fire"></span> Sắp bán hết
+                                        </span>
+                                    </div>
+                                    <span class="stock-countdown">0 ngày 02:36:10</span>
+                                </div>
+
+                                <form role="form" class="product-form">
+                                    <div class="number form-group">
+                                        <label for="number">Số lượng</label>
+                                        <input type="number" class="input-sm" id="number" value="1" min="1" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="origin">Vùng trồng</label>
+                                        <select id="origin" name="origin" class="input-sm">
+                                            <option value="Đà Lạt">TP. Đà Lạt</option>
+                                            <option value="Lạc Dương">Lạc Dương</option>
+                                            <option value="Đơn Dương">Đơn Dương</option>
+                                            <option value="Bảo Lộc">TP. Bảo Lộc</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Quy cách</label>
+                                        <div class="btn-group" id="size-group">
+                                            <button type="button" class="btn btn-default">250g</button>
+                                            <button type="button" class="btn btn-default active">500g</button>
+                                            <button type="button" class="btn btn-default">1kg</button>
+                                            <button type="button" class="btn btn-default">2kg</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-default">Liên hệ nhà vườn</button>
+                                        <button type="submit" class="btn btn-success">Thêm vào giỏ hàng</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- 2.2.5 Description & Ratings -->
+                        <div class="description">
+                            <hr>
+                            <p><strong>Cam kết chất lượng:</strong> Thu hoạch vào sáng sớm, đóng gói hộp bảo quản lạnh
+                                chống dập, không sử dụng thuốc bảo quản. Bảo quản ngăn mát tủ lạnh (2–5°C) dùng ngon nhất
+                                trong 3–4 ngày.</p>
+                        </div>
+                        <div class="ratings">
+                            <p class="pull-right">3 đánh giá</p>
+                            <p>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star-empty"></span>
+                                4.5 sao
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2.2.6 Comments -->
+                    <div class="well" id="comments">
+                        <div class="text-right">
+                            <a class="btn btn-success" href="#comments">Viết đánh giá</a>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                Nguyễn Minh Anh
+                                <span class="pull-right">1 ngày trước</span>
+                                <p>Đến từ <em>TP. Hồ Chí Minh</em></p>
+                                <p>Dâu tây rất tươi, quả to đều và thơm lừng, giao từ Đà Lạt xuống vẫn còn nguyên cuống xanh!</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star-empty"></span>
+                                Trần Hoàng Nam
+                                <span class="pull-right">3 ngày trước</span>
+                                <p>Đến từ <em>Đồng Nai</em></p>
+                                <p>Đóng gói cẩn thận, có đá gel giữ lạnh. Vị ngọt thanh đúng chuẩn dâu Nhật Đà Lạt.</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                <span class="glyphicon glyphicon-star"></span>
+                                Lê Thảo Vy
+                                <span class="pull-right">1 tuần trước</span>
+                                <p>Đến từ <em>Bình Dương</em></p>
+                                <p>Mua kèm bơ sáp 034 và bông cải xanh, loại nào cũng tươi ngon. Sẽ ủng hộ tiếp!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.2.7 Other products -->
+                    <h3>Nông sản liên quan</h3>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <img class="product-card-img" src="images/bo-sap-034.jpg" alt="Bơ sáp 034">
+                                <div class="caption">
+                                    <h4 class="pull-right price-now">59.000 đ</h4>
+                                    <h4><a href="#product-detail">Bơ Sáp 034</a></h4>
+                                    <p>Bơ đầu dòng Bảo Lộc, dẻo béo, hạt nhỏ, chín tự nhiên.</p>
+                                    <div class="ratings">
+                                        <p class="pull-right"><a href="#comments">28 đánh giá</a></p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <img class="product-card-img" src="images/ot-chuong-dalat.jpg" alt="Ớt chuông Đà Lạt">
+                                <div class="caption">
+                                    <h4 class="pull-right price-now">42.000 đ</h4>
+                                    <h4><a href="#product-detail">Ớt Chuông 3 Màu</a></h4>
+                                    <p>Ớt chuông nhà kính Đà Lạt tươi giòn, ngọt mát, sạch an toàn.</p>
+                                    <div class="ratings">
+                                        <p class="pull-right"><a href="#comments">19 đánh giá</a></p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star-empty"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                            <div class="thumbnail">
+                                <img class="product-card-img" src="images/bong-cai-xanh.jpg" alt="Bông cải xanh Đà Lạt">
+                                <div class="caption">
+                                    <h4 class="pull-right price-now">24.000 đ</h4>
+                                    <h4><a href="#product-detail">Bông Cải Xanh</a></h4>
+                                    <p>Bông cải xanh Đơn Dương thu hoạch mỗi sáng, giàu dinh dưỡng.</p>
+                                    <div class="ratings">
+                                        <p class="pull-right"><a href="#comments">24 đánh giá</a></p>
+                                        <p>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                            <span class="glyphicon glyphicon-star"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ==================== 2.3 TRẠNG THÁI ĐƠN HÀNG ==================== -->
+        <section id="orders-status">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-sm-4 col-md-3">
+                    <h3>Quản lý đơn hàng</h3>
+                    <ul class="list-group">
+                        <li class="list-group-item active">
+                            <span class="badge">4</span>
+                            Tất cả đơn hàng
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">1</span>
+                            Hoàn thành
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">1</span>
+                            Đang giao lạnh
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">1</span>
+                            Chờ xác nhận
+                        </li>
+                        <li class="list-group-item">
+                            <span class="badge">1</span>
+                            Đã hủy
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Orders Status List -->
+                <div class="col-sm-8 col-md-9">
+                    <h3>Trạng thái đơn hàng (Orders Status)</h3>
+
+                    <div class="thumbnail order-item">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <img class="img-responsive" src="images/dau-tay-dalat.jpg" alt="Dâu Tây Nhật Đà Lạt" />
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="#product-detail">Dâu Tây Nhật Đà Lạt (500g)</a>
+                            </div>
+                            <div class="col-sm-1">
+                                1
+                            </div>
+                            <div class="col-sm-2">
+                                200.000 đ
+                            </div>
+                            <div class="col-sm-2">
+                                <button class="btn btn-sm btn-success">Completed</button>
+                            </div>
+                            <div class="col-sm-2">
+                                <a href="#">1 Tin nhắn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail order-item">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <img class="img-responsive" src="images/bo-sap-034.jpg" alt="Bơ Sáp 034 Bảo Lộc" />
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="#product-detail">Bơ Sáp 034 Bảo Lộc (1kg)</a>
+                            </div>
+                            <div class="col-sm-1">
+                                2
+                            </div>
+                            <div class="col-sm-2">
+                                118.000 đ
+                            </div>
+                            <div class="col-sm-2">
+                                <button class="btn btn-sm btn-info">Processing</button>
+                            </div>
+                            <div class="col-sm-2">
+                                <a href="#">2 Tin nhắn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail order-item">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <img class="img-responsive" src="images/atiso-dalat.jpg" alt="Bông Atiso Tươi Đà Lạt" />
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="#product-detail">Bông Atiso Tươi Đà Lạt (1kg)</a>
+                            </div>
+                            <div class="col-sm-1">
+                                1
+                            </div>
+                            <div class="col-sm-2">
+                                119.000 đ
+                            </div>
+                            <div class="col-sm-2">
+                                <button class="btn btn-sm btn-warning">Pending</button>
+                            </div>
+                            <div class="col-sm-2">
+                                <a href="#">0 Tin nhắn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail order-item">
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <img class="img-responsive" src="images/ot-chuong-dalat.jpg" alt="Ớt Chuông Đà Lạt 3 Màu" />
+                            </div>
+                            <div class="col-sm-4">
+                                <a href="#product-detail">Ớt Chuông Đà Lạt 3 Màu (500g)</a>
+                            </div>
+                            <div class="col-sm-1">
+                                1
+                            </div>
+                            <div class="col-sm-2">
+                                42.000 đ
+                            </div>
+                            <div class="col-sm-2">
+                                <button class="btn btn-sm btn-danger">Cancelled</button>
+                            </div>
+                            <div class="col-sm-2">
+                                <a href="#">1 Tin nhắn</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div><!-- /.container class with content as the id -->
+
+    <!-- Sign In Modal -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Đăng nhập - Nông Sản Lâm Đồng</h4>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <label for="signinEmail">Địa chỉ Email</label>
+                            <input type="email" class="form-control" id="signinEmail" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signinPassword">Mật khẩu</label>
+                            <input type="password" class="form-control" id="signinPassword" placeholder="Mật khẩu">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-success">Đăng nhập</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"
+        integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
+        crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            // Enable Bootstrap tooltips
+            $('[data-toggle="tooltip"]').tooltip();
+
+            // Switch main product image when clicking thumbnails
+            $('.thumb-link').on('click', function (e) {
+                e.preventDefault();
+                var src = $(this).find('img').attr('src');
+                var alt = $(this).find('img').attr('alt');
+                $('#main-product-img').attr('src', src).attr('alt', alt);
+            });
+
+            // Highlight selected weight/size button
+            $('#size-group .btn').on('click', function () {
+                $('#size-group .btn').removeClass('active');
+                $(this).addClass('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
