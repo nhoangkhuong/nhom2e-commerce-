@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nhóm 2 - Tổng hợp Bài tập Phát triển ứng dụng Web</title>
+
+    <!-- Bootstrap 3.3.7 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+        integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            padding: 40px 0 60px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .hero h1 {
+            font-weight: 700;
+            color: #102a43;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 16px;
+            color: #486581;
+        }
+        .project-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(16, 42, 67, 0.1);
+            margin-bottom: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 26px rgba(16, 42, 67, 0.16);
+        }
+        .card-banner {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-banner.banner-lms {
+            background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+            color: #fff;
+            font-size: 52px;
+        }
+        .card-banner.banner-flappy {
+            background: linear-gradient(180deg, #4fc3f7 0%, #b3e5fc 100%);
+        }
+        .card-banner.banner-flappy img {
+            width: 110px;
+            height: auto;
+            object-fit: contain;
+        }
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .tag-b1 { background: #e8f5e9; color: #2e7d32; }
+        .tag-b2 { background: #e3f2fd; color: #1565c0; }
+        .tag-b3 { background: #fff3e0; color: #e65100; }
+        .card-body h3 {
+            margin-top: 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: #102a43;
+        }
+        .card-body p {
+            color: #486581;
+            font-size: 14px;
+            line-height: 1.55;
+            flex: 1;
+        }
+        .card-body .btn {
+            margin-top: 12px;
+            border-radius: 22px;
+            font-weight: 600;
+        }
+        .row-eq {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .row-eq > [class*="col-"] {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Nhóm 2 — Phát triển ứng dụng Web</h1>
+            <p>Trang tổng hợp các bài thực hành (Bootstrap, jQuery LMS &amp; Game Flappy Bird)</p>
+        </div>
+
+        <div class="row row-eq">
+            <!-- Bài 1: E-Commerce -->
+            <div class="col-sm-4">
+                <div class="project-card">
+                    <div class="card-banner">
+                        <img src="images/banner-1.jpg" alt="Nông Sản Lâm Đồng">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag tag-b1">Bài 1 • Bootstrap 3</span>
+                        <h3>Web E-Commerce Nông Sản Lâm Đồng</h3>
+                        <p>Trang bán rau củ quả Đà Lạt gồm Navbar responsive, Carousel, danh mục, lưới sản phẩm, nhãn giảm giá, thanh trạng thái kho (Progress), chi tiết sản phẩm và trạng thái đơn hàng.</p>
+                        <a href="e-commerce.html" class="btn btn-success btn-block">Mở trang E-Commerce</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 2: jQuery LMS -->
+            <div class="col-sm-4">
+                <div class="project-card">
+                    <div class="card-banner banner-lms">
+                        <span class="glyphicon glyphicon-education"></span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag tag-b2">Bài 2 • jQuery</span>
+                        <h3>Trích xuất Bài tập &amp; Deadline LMS</h3>
+                        <p>Sử dụng jQuery duyệt cấu trúc DOM trang môn học LMS: liệt kê toàn bộ bài tập, in ra bài nộp thứ 5 và hiển thị tất cả chủ đề kèm trạng thái bài tập &amp; ngày deadline.</p>
+                        <a href="b%C3%A0i2/bai2-lms-jquery.html" class="btn btn-primary btn-block">Mở Bài 2 (jQuery LMS)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bài 3: Flappy Bird -->
+            <div class="col-sm-4">
+                <div class="project-card">
+                    <div class="card-banner banner-flappy">
+                        <img src="b%C3%A0i3/images/custom-bird.svg" alt="Flappy Bird">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag tag-b3">Bài 3 • Game JS / jQuery</span>
+                        <h3>Game Flappy Bird Nâng Cao</h3>
+                        <p>Hình ảnh Bird &amp; ống khói cá nhân hóa, hệ thống 4 Level + tốc độ Interval động, chiến thắng ở 50 điểm, điều khiển phím Arrow Down mượt mà, có Khiên bảo vệ &amp; âm thanh.</p>
+                        <a href="b%C3%A0i3/bai3-flappy-bird.html" class="btn btn-warning btn-block">Chơi Flappy Bird</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
